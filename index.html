@@ -3,318 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>醒吾科技大學 - 啟動你的精彩未來！</title>
+    <title>醒吾科技大學 企管系 - 玩轉你的大學生活！</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'rounded': ['"M PLUS Rounded 1c"', 'sans-serif'],
-                    },
-                    colors: {
-                        macaron: {
-                            pink: '#FFB7B2',
-                            blue: '#B5EAD7',
-                            purple: '#C7CEEA',
-                            yellow: '#FFF5BA',
-                            peach: '#FFDAC1',
-                            green: '#E2F0CB',
-                            coral: '#FF9AA2',
-                            mint: '#A0E8AF'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* 全域平滑滾動與捲軸隱藏 */
+        /* 改用更活潑、圓潤的 Google 字體 */
+        @import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
         body {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            margin: 0;
-            overflow: hidden; /* 隱藏外層捲軸，使用容器捲動 */
-        }
-        
-        .scroll-container {
-            height: 100vh;
-            overflow-y: auto;
-            scroll-snap-type: y mandatory;
+            /* 內文改為圓潤可愛字體，並加入繁體中文常用的粉圓體作為備選 */
+            font-family: 'Zen Maru Gothic', 'jf-openhuninn', 'GenJyuuGothic', 'Microsoft JhengHei', sans-serif;
             scroll-behavior: smooth;
         }
 
-        .page-section {
+        /* 標題可愛字體 - 使用極具活力的 Mochiy Pop One */
+        .font-cute {
+            font-family: 'Mochiy Pop One', 'jf-openhuninn', cursive;
+        }
+
+        /* 滾動捕捉設定 (一頁一主題) */
+        .scroll-container {
             height: 100vh;
-            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        .scroll-section {
+            height: 100vh;
             scroll-snap-align: start;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             position: relative;
             overflow: hidden;
-            padding: 1rem;
         }
 
-        /* 誇張的數字 3 動畫：超級彈跳與放大 */
-        @keyframes megaBounce {
-            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-            25% { transform: translateY(-50px) scale(1.5) rotate(-15deg); color: #FF3366; }
-            50% { transform: translateY(-20px) scale(2.5) rotate(15deg); color: #FF9900; }
-            75% { transform: translateY(-80px) scale(1.8) rotate(-5deg); color: #FF3366; }
+        /* 誇張的「3」動畫 */
+        @keyframes crazyThree {
+            0% { transform: scale(1) rotate(-5deg); color: #ff6b81; }
+            25% { transform: scale(1.5) rotate(10deg); color: #ff4757; text-shadow: 0 0 30px #ff4757; }
+            50% { transform: scale(2.5) rotate(-15deg); color: #ff6b81; }
+            75% { transform: scale(1.5) rotate(10deg); color: #ff4757; text-shadow: 0 0 30px #ff4757; }
+            100% { transform: scale(1) rotate(-5deg); color: #ff6b81; }
         }
-        .animate-mega-3 {
+        .magic-3 {
             display: inline-block;
-            animation: megaBounce 1.2s infinite ease-in-out;
-            text-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+            animation: crazyThree 1s infinite ease-in-out;
+            font-size: 8rem;
+            line-height: 1;
+            margin: 0 1rem;
+            z-index: 10;
+        }
+        @media (min-width: 768px) {
+            .magic-3 { font-size: 15rem; }
         }
 
-        /* 誇張的 100% 動畫：瘋狂跳動與閃爍 */
-        @keyframes crazyPop {
-            0% { transform: scale(1); filter: hue-rotate(0deg); }
-            10% { transform: scale(1.8) rotate(-10deg); }
-            20% { transform: scale(2.2) rotate(10deg); }
-            30% { transform: scale(1.5) rotate(-20deg); }
-            40% { transform: scale(2.5) rotate(5deg); }
-            50% { transform: scale(1.8) translateY(-40px); }
-            60% { transform: scale(2.2) rotate(-5deg); }
-            100% { transform: scale(1); filter: hue-rotate(360deg); }
+        /* 誇張的「100%」跳動動畫 */
+        @keyframes superJump {
+            0% { transform: translateY(0) scale(1) skewX(0); color: #1e90ff; }
+            20% { transform: translateY(-50px) scale(1.3) skewX(-10deg); color: #ff7f50; text-shadow: 0px 20px 0px rgba(0,0,0,0.2); }
+            40% { transform: translateY(-100px) scale(1.8) skewX(10deg); color: #ffd700; text-shadow: 0px 40px 0px rgba(0,0,0,0.1); }
+            60% { transform: translateY(-50px) scale(1.3) skewX(-10deg); color: #ff69b4; }
+            80% { transform: translateY(10px) scale(0.9) skewX(0); color: #00ced1; }
+            100% { transform: translateY(0) scale(1) skewX(0); color: #1e90ff; }
         }
-        .animate-crazy-100 {
+        .magic-100 {
             display: inline-block;
-            animation: crazyPop 1.5s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            text-shadow: 10px 10px 0px rgba(255,255,255,0.5);
-            color: #FF0055;
+            animation: superJump 0.8s infinite;
+            font-size: 5rem;
+            line-height: 1;
+            margin: 0 1rem;
+            font-weight: 900;
+        }
+        @media (min-width: 768px) {
+            .magic-100 { font-size: 10rem; }
         }
 
-        /* 裝飾性漂浮泡泡 */
-        .bubble {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: float 6s infinite ease-in-out alternate;
+        /* 漂浮裝飾物 */
+        .floating {
+            animation: float 4s ease-in-out infinite;
         }
         @keyframes float {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-50px) scale(1.1); }
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
         }
 
-        /* 往下滾動提示 */
-        .scroll-down {
-            position: absolute;
-            bottom: 20px;
-            animation: bounce 2s infinite;
-            color: rgba(0,0,0,0.5);
-            font-weight: bold;
-            font-size: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 50;
-        }
-        .scroll-down svg {
-            width: 30px;
-            height: 30px;
-            margin-top: 5px;
-        }
+        /* 馬卡龍色系自定義 */
+        .macaron-pink { background-color: #FFE5EC; }
+        .macaron-blue { background-color: #E5F0FF; }
+        .macaron-green { background-color: #E5FFE9; }
+        .macaron-yellow { background-color: #FFF9E5; }
+        .macaron-purple { background-color: #F0E5FF; }
+        .macaron-orange { background-color: #FFEBE5; }
+        .macaron-mint { background-color: #E5FFF6; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="text-gray-800">
 
-    <!-- 捲動容器，設定吸附效果 (8 頁) -->
     <div class="scroll-container">
 
-        <!-- 第1頁：首頁迎賓 (大膽開朗) -->
-        <section class="page-section bg-macaron-pink text-white">
-            <div class="bubble bg-white w-32 h-32 top-10 left-10"></div>
-            <div class="bubble bg-macaron-yellow w-48 h-48 bottom-20 right-10" style="animation-delay: 1s;"></div>
+        <!-- 第 1 頁：首頁視覺 (大膽開朗) -->
+        <section class="scroll-section macaron-pink flex flex-col items-center justify-center p-4 text-center">
+            <div class="absolute top-10 left-10 text-4xl text-pink-300 floating"><i class="fas fa-star"></i></div>
+            <div class="absolute bottom-20 right-20 text-6xl text-yellow-300 floating" style="animation-delay: 1s;"><i class="fas fa-heart"></i></div>
             
-            <div class="text-center z-10">
-                <span class="bg-white text-macaron-pink px-6 py-2 rounded-full text-2xl font-bold shadow-lg mb-6 inline-block transform -rotate-3">WELCOME</span>
-                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight drop-shadow-md">
-                    醒吾科技大學
-                </h1>
-                <p class="text-3xl md:text-5xl font-extrabold mt-4 text-macaron-yellow drop-shadow-md">
-                    啟動你的活潑精彩未來！✨
+            <h2 class="text-2xl md:text-4xl font-bold text-pink-500 mb-4 tracking-widest">HSING WU UNIVERSITY</h2>
+            <h1 class="font-cute text-6xl md:text-8xl text-pink-600 mb-8 drop-shadow-lg">醒吾企管系</h1>
+            <p class="text-2xl md:text-4xl font-bold text-gray-700 bg-white/60 px-8 py-4 rounded-full shadow-sm backdrop-blur-sm">
+                🎉 大膽展現自我！玩轉你的大學生活 🎉
+            </p>
+            <div class="mt-12 animate-bounce">
+                <i class="fas fa-chevron-down text-4xl text-pink-400"></i>
+            </div>
+        </section>
+
+        <!-- 第 2 頁：校園美麗、空氣好 -->
+        <section class="scroll-section macaron-green flex flex-col md:flex-row items-center justify-center p-8 gap-8">
+            <div class="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left z-10">
+                <h1 class="font-cute text-5xl md:text-7xl text-green-600 mb-6">絕美校園<br>深呼吸~</h1>
+                <p class="text-2xl md:text-3xl font-bold text-gray-700 leading-relaxed bg-white/50 p-6 rounded-3xl">
+                    🍃 森林系大學體驗<br>
+                    校園風景美到像渡假，空氣超清新！<br>
+                    每天上學都能擁有好心情！
                 </p>
             </div>
+            <div class="w-full md:w-1/2 relative">
+                <!-- 裝飾用背景色塊 -->
+                <div class="absolute -inset-4 bg-green-300 rounded-[3rem] transform rotate-3 scale-105 opacity-50"></div>
+                <img src="ALVA00_P_03_02.jpg" alt="美麗的醒吾校園" class="relative z-10 rounded-[2rem] shadow-2xl w-full h-auto object-cover transform hover:scale-105 transition duration-500 border-8 border-white">
+            </div>
+        </section>
+
+        <!-- 第 3 頁：每週只要上課3天 (極度誇張) -->
+        <section class="scroll-section macaron-yellow flex flex-col items-center justify-center p-4 text-center overflow-visible">
+            <h2 class="text-4xl md:text-6xl font-bold text-yellow-600 mb-8">超狂課表大公開！</h2>
+            <div class="flex items-center justify-center flex-wrap">
+                <span class="text-5xl md:text-7xl font-black text-gray-700">每週只要上課</span>
+                <span class="font-cute magic-3">3</span>
+                <span class="text-5xl md:text-7xl font-black text-gray-700">天！</span>
+            </div>
+            <p class="mt-12 text-2xl md:text-4xl font-bold text-white bg-yellow-400 px-8 py-4 rounded-full shadow-lg transform -rotate-2">
+                時間自由支配！打工、玩樂、談戀愛 通通搞定！ 😎
+            </p>
+        </section>
+
+        <!-- 第 4 頁：100% 就業率 (誇張跳動) -->
+        <section class="scroll-section macaron-blue flex flex-col items-center justify-center p-4 text-center">
+            <div class="absolute top-20 right-10 text-5xl text-blue-300 floating"><i class="fas fa-rocket"></i></div>
             
-            <div class="scroll-down text-white">
-                滑動探索更多
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            <h2 class="font-cute text-4xl md:text-6xl text-blue-600 mb-12">畢業即戰力，老闆搶著要！</h2>
+            <div class="flex flex-col items-center justify-center my-10 h-64">
+                <span class="font-cute magic-100">100%</span>
             </div>
+            <h1 class="text-5xl md:text-7xl font-black text-blue-800 mt-8 drop-shadow-md">
+                超狂就業率保證！
+            </h1>
+            <p class="mt-6 text-xl md:text-2xl font-bold text-gray-600">產學合作超給力，讓你畢業直接無縫接軌職場 💼</p>
         </section>
 
-        <!-- 第2頁：每週上課3天 (誇張強調) -->
-        <section class="page-section bg-macaron-green">
-            <div class="text-center z-10 w-full px-4">
-                <h2 class="text-4xl md:text-6xl font-black text-gray-800 mb-8">
-                    讀書也要享受生活！我們...
-                </h2>
-                <div class="flex flex-col md:flex-row items-center justify-center my-10 space-y-8 md:space-y-0">
-                    <span class="text-5xl md:text-7xl font-bold text-gray-700">每週只要上課</span>
-                    <!-- 極度誇張放大的 3 -->
-                    <div class="mx-8 my-10 md:my-0">
-                        <span class="animate-mega-3 text-[12rem] md:text-[20rem] font-black leading-none">3</span>
-                    </div>
-                    <span class="text-5xl md:text-7xl font-bold text-gray-700">天！</span>
-                </div>
-                <p class="text-2xl md:text-4xl font-bold text-green-800 bg-white inline-block px-8 py-4 rounded-full shadow-lg transform rotate-2">
-                    剩下的時間，去打工、去玩樂、去追夢！🤩
-                </p>
-            </div>
-            <div class="scroll-down">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第3頁：100% 就業 (跳動放大) -->
-        <section class="page-section bg-macaron-yellow">
-            <div class="bubble bg-macaron-pink w-64 h-64 top-20 right-20" style="animation-delay: 0.5s;"></div>
-            <div class="text-center z-10 px-4">
-                <h2 class="text-4xl md:text-6xl font-black text-gray-800 mb-12">
-                    畢業即失業？在這裡是不存在的！
-                </h2>
-                <div class="my-16">
-                    <!-- 極度誇張的 100% -->
-                    <span class="animate-crazy-100 text-[8rem] md:text-[15rem] font-black leading-none">100%</span>
-                </div>
-                <h2 class="text-5xl md:text-7xl font-black text-gray-800 mt-12 mb-6">
-                    超狂就業率！
-                </h2>
-                <p class="text-2xl md:text-4xl font-bold text-orange-600">
-                    企業搶著要，畢業無縫接軌職場！💼
-                </p>
-            </div>
-            <div class="scroll-down">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第4頁：美麗校園與空氣 (照片展示) -->
-        <section class="page-section bg-macaron-blue">
-            <div class="max-w-6xl w-full mx-auto px-4 text-center z-10">
-                <h2 class="text-4xl md:text-6xl font-black text-teal-900 mb-6 drop-shadow-sm">
-                    絕美校園，空氣超清新 🍃
-                </h2>
-                <p class="text-xl md:text-3xl font-bold text-teal-800 mb-10">
-                    每天上學都是一種視覺享受，大口深呼吸！
-                </p>
-                <div class="relative inline-block p-4 bg-white rounded-3xl shadow-2xl transform hover:scale-105 transition duration-500">
-                    <!-- 使用者提供的校園照片 -->
-                    <img src="ALVA00_P_03_02.jpg" alt="醒吾科技大學美麗校園" class="rounded-2xl w-full max-h-[50vh] object-cover border-4 border-dashed border-macaron-blue">
-                    <div class="absolute -bottom-6 -right-6 bg-macaron-yellow text-gray-800 font-bold text-xl py-3 px-6 rounded-full shadow-lg transform rotate-12">
-                        網美打卡聖地 📸
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-down">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第5頁：實用課程與AI實務 -->
-        <section class="page-section bg-macaron-purple text-white">
-            <div class="bubble bg-white w-40 h-40 bottom-10 left-10"></div>
-            <div class="text-center z-10 max-w-5xl px-4">
-                <h2 class="text-5xl md:text-7xl font-black mb-8 drop-shadow-md">
-                    走在時代尖端 🚀
-                </h2>
-                <p class="text-3xl md:text-5xl font-bold text-macaron-yellow mb-16 drop-shadow-md">
-                    課程超實用！AI實務帶你飛
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-white text-purple-800 p-8 rounded-3xl shadow-xl transform hover:-translate-y-4 transition duration-300">
-                        <div class="text-6xl mb-4">🤖</div>
-                        <h3 class="text-3xl font-black mb-4">AI 實作</h3>
-                        <p class="text-xl font-bold">拒絕紙上談兵！直接動手訓練模型，掌握未來科技鑰匙！</p>
-                    </div>
-                    <div class="bg-white text-purple-800 p-8 rounded-3xl shadow-xl transform hover:-translate-y-4 transition duration-300 md:-translate-y-8">
-                        <div class="text-6xl mb-4">🛠️</div>
-                        <h3 class="text-3xl font-black mb-4">實用技能</h3>
-                        <p class="text-xl font-bold">業界需要什麼，我們就教什麼！無痛銜接職場需求！</p>
-                    </div>
-                    <div class="bg-white text-purple-800 p-8 rounded-3xl shadow-xl transform hover:-translate-y-4 transition duration-300">
-                        <div class="text-6xl mb-4">💡</div>
-                        <h3 class="text-3xl font-black mb-4">創新思維</h3>
-                        <p class="text-xl font-bold">激發你的無限創意，把你大膽的想法變成真實的專案！</p>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-down text-white">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第6頁：老師超好，氣氛溫馨 -->
-        <section class="page-section bg-macaron-peach text-gray-800">
-            <div class="text-center z-10 max-w-4xl px-4">
-                <div class="text-8xl mb-6 animate-bounce">👩‍🏫👨‍🏫</div>
-                <h2 class="text-5xl md:text-7xl font-black mb-8 text-red-500">
-                    老師超NICE！
-                </h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-10 bg-white inline-block px-8 py-4 rounded-full shadow-md transform -rotate-2">
-                    系上氣氛溫馨滿分 🥰
-                </h3>
-                <p class="text-2xl md:text-3xl font-bold leading-relaxed text-gray-700 mt-8">
-                    在醒吾，老師不只是老師，更是你的神隊友與好朋友！<br>
-                    沒有冷冰冰的距離感，只有滿滿的熱情與支持。<br>
-                    同學之間互助合作，氣氛Chill到不行！
-                </p>
-            </div>
-            <div class="scroll-down">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第7頁：大膽玩樂的大學生活 -->
-        <section class="page-section bg-macaron-coral text-white">
-            <div class="bubble bg-macaron-yellow w-24 h-24 top-1/4 left-1/4"></div>
-            <div class="bubble bg-macaron-blue w-32 h-32 bottom-1/4 right-1/4" style="animation-delay: 2s;"></div>
-            <div class="text-center z-10 px-4">
-                <h2 class="text-6xl md:text-8xl font-black mb-8 drop-shadow-lg transform rotate-3">
-                    揮灑青春！🔥
-                </h2>
-                <h2 class="text-5xl md:text-7xl font-black mb-12 text-macaron-yellow drop-shadow-lg transform -rotate-3">
-                    大膽玩樂做自己！
-                </h2>
-                <div class="flex flex-wrap justify-center gap-6 mt-10">
-                    <span class="bg-white text-macaron-coral text-2xl font-bold py-3 px-8 rounded-full shadow-lg">豐富社團 🎸</span>
-                    <span class="bg-white text-macaron-coral text-2xl font-bold py-3 px-8 rounded-full shadow-lg">熱血迎新 🏕️</span>
-                    <span class="bg-white text-macaron-coral text-2xl font-bold py-3 px-8 rounded-full shadow-lg">校園演唱會 🎤</span>
-                    <span class="bg-white text-macaron-coral text-2xl font-bold py-3 px-8 rounded-full shadow-lg">創意市集 🛍️</span>
-                </div>
-            </div>
-            <div class="scroll-down text-white">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-        </section>
-
-        <!-- 第8頁：報名 CTA (放 QR Code) -->
-        <section class="page-section bg-white">
-            <div class="absolute inset-0 bg-gradient-to-br from-macaron-pink via-white to-macaron-blue opacity-50 z-0"></div>
-            <div class="text-center z-10 flex flex-col items-center px-4">
-                <h2 class="text-5xl md:text-7xl font-black text-gray-800 mb-6">
-                    心動不如馬上行動！👇
-                </h2>
-                <p class="text-2xl md:text-3xl font-bold text-purple-600 mb-10">
-                    拿出手機，掃描下方 QR Code，加入我們的大家庭！
-                </p>
-                
-                <div class="relative group mt-4">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-pink-500 to-blue-500 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                    <!-- 使用者提供的 QR Code 照片 -->
-                    <img src="就學意願表.png" alt="就學意願表 QR Code" class="relative w-64 md:w-80 h-auto rounded-3xl shadow-2xl border-4 border-white transform group-hover:scale-105 transition duration-300">
+        <!-- 第 5 頁：老師很好、氣氛很好 -->
+        <section class="scroll-section macaron-purple flex flex-col items-center justify-center p-8 text-center">
+            <h1 class="font-cute text-5xl md:text-7xl text-purple-600 mb-12">神仙師資 x 溫馨大家庭</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl">
+                <div class="bg-white rounded-[3rem] p-10 shadow-xl transform hover:-translate-y-2 transition duration-300 relative">
+                    <div class="absolute -top-8 -left-8 bg-purple-300 text-white w-20 h-20 rounded-full flex items-center justify-center text-4xl shadow-lg transform -rotate-12">👩‍🏫</div>
+                    <h3 class="text-3xl font-bold text-purple-700 mb-4">老師超 NICE</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        沒有死板的教授，只有把你當朋友的導師！有問必答，關心你的學習與生活，像家人一樣溫暖！
+                    </p>
                 </div>
                 
-                <div class="mt-12 animate-bounce text-4xl">
-                    ⬇️ SCAN ME ⬇️
+                <div class="bg-white rounded-[3rem] p-10 shadow-xl transform hover:-translate-y-2 transition duration-300 relative">
+                    <div class="absolute -top-8 -right-8 bg-pink-300 text-white w-20 h-20 rounded-full flex items-center justify-center text-4xl shadow-lg transform rotate-12">🎉</div>
+                    <h3 class="text-3xl font-bold text-pink-600 mb-4">系上氣氛超 High</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        迎新、系烤、各式活動接連不斷！學長姐超熱情，在這裡你絕對不會是一個人，大學四年嗨翻天！
+                    </p>
                 </div>
-                <button class="mt-8 bg-black text-white text-2xl font-bold py-4 px-12 rounded-full shadow-2xl hover:bg-gray-800 hover:scale-110 transition duration-300 cursor-pointer">
-                    現在就報名！
-                </button>
+            </div>
+        </section>
+
+        <!-- 第 6 頁：課程實用、AI實務課程 -->
+        <section class="scroll-section macaron-mint flex flex-col items-center justify-center p-8 text-center">
+            <h1 class="font-cute text-5xl md:text-7xl text-teal-600 mb-4">走在時代尖端！</h1>
+            <p class="text-2xl font-bold text-teal-800 mb-12 bg-white/50 px-6 py-2 rounded-full">超實用課程 ✖ AI 實務應用</p>
+
+            <div class="flex flex-wrap justify-center gap-6 max-w-6xl">
+                <!-- Card 1 -->
+                <div class="bg-teal-50 w-64 h-64 rounded-3xl flex flex-col items-center justify-center shadow-lg border-4 border-teal-200 transform hover:rotate-3 transition duration-300">
+                    <i class="fas fa-robot text-6xl text-teal-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-teal-700">AI 實務操作</h3>
+                    <p class="text-sm text-gray-500 mt-2">不只懂理論<br>教你用AI解決商業問題</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-blue-50 w-64 h-64 rounded-3xl flex flex-col items-center justify-center shadow-lg border-4 border-blue-200 transform hover:-rotate-3 transition duration-300">
+                    <i class="fas fa-lightbulb text-6xl text-blue-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-blue-700">創新創業</h3>
+                    <p class="text-sm text-gray-500 mt-2">從零到一<br>打造你的夢想事業</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-pink-50 w-64 h-64 rounded-3xl flex flex-col items-center justify-center shadow-lg border-4 border-pink-200 transform hover:rotate-3 transition duration-300">
+                    <i class="fas fa-chart-line text-6xl text-pink-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-pink-700">數位行銷</h3>
+                    <p class="text-sm text-gray-500 mt-2">掌握流量密碼<br>成為社群行銷達人</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第 7 頁：活潑大膽的總結 -->
+        <section class="scroll-section macaron-orange flex flex-col items-center justify-center p-8 text-center">
+            <h1 class="font-cute text-6xl md:text-8xl text-orange-500 mb-8 drop-shadow-md">
+                BE BOLD!<br>BE HAPPY!
+            </h1>
+            <div class="text-3xl md:text-4xl font-bold text-gray-700 space-y-6 bg-white/70 p-10 rounded-[3rem] shadow-xl backdrop-blur-sm transform -rotate-1">
+                <p>✨ 不設限的大學生活 ✨</p>
+                <p class="text-orange-600">勇敢追夢，大膽實踐！</p>
+                <p>我們在醒吾企管等你來發光！</p>
+            </div>
+            <div class="mt-12 flex space-x-4 text-5xl">
+                <span class="floating" style="animation-delay: 0s;">🎨</span>
+                <span class="floating" style="animation-delay: 0.5s;">🚀</span>
+                <span class="floating" style="animation-delay: 1s;">💡</span>
+                <span class="floating" style="animation-delay: 1.5s;">🔥</span>
+            </div>
+        </section>
+
+        <!-- 第 8 頁：報名 QRCode -->
+        <section class="scroll-section macaron-pink flex flex-col items-center justify-center p-4 text-center">
+            <h1 class="font-cute text-5xl md:text-7xl text-pink-600 mb-4 animate-pulse">加入我們就是現在！</h1>
+            <p class="text-2xl font-bold text-gray-700 mb-8">拿出手機，掃描下方 QR Code 填寫就學意願表 👇</p>
+            
+            <div class="bg-white p-4 rounded-[2rem] shadow-2xl border-8 border-pink-200 transform hover:scale-105 transition duration-300">
+                <img src="就學意願表.png" alt="報名 QR Code" class="w-64 md:w-80 h-auto rounded-xl">
+            </div>
+
+            <div class="mt-12 text-xl font-bold text-pink-500">
+                <p>醒吾科技大學 企業管理系</p>
+                <p>期待你的加入 ❤️</p>
             </div>
         </section>
 
